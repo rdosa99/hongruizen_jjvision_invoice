@@ -1,0 +1,257 @@
+[
+  {
+    "category": "상온/냉장",
+    "name": "햄치즈/햄치즈리프",
+    "price": 2800
+  },
+  {
+    "category": "상온/냉장",
+    "name": "오리지널햄/오리지널햄리프",
+    "price": 2700
+  },
+  {
+    "category": "상온/냉장",
+    "name": "치즈/치즈리프",
+    "price": 2600
+  },
+  {
+    "category": "상온/냉장",
+    "name": "초코퐁당/초코퐁당리프",
+    "price": 2800
+  },
+  {
+    "category": "상온/냉장",
+    "name": "딸기퐁당/딸기퐁당리프",
+    "price": 2700
+  },
+  {
+    "category": "냉장",
+    "name": "초당옥수수",
+    "price": 2900
+  },
+  {
+    "category": "냉장",
+    "name": "요거베리",
+    "price": 2800
+  },
+  {
+    "category": "냉장",
+    "name": "프레시파베이컨크림치즈",
+    "price": 3400
+  },
+  {
+    "category": "냉장",
+    "name": "에그참치마요",
+    "price": 3500
+  },
+  {
+    "category": "냉장",
+    "name": "에그포테이토",
+    "price": 3300
+  },
+  {
+    "category": "냉장",
+    "name": "에그듬뿍",
+    "price": 3300
+  },
+  {
+    "category": "냉장",
+    "name": "에그맛살",
+    "price": 3400
+  },
+  {
+    "category": "냉장",
+    "name": "호밀빵햄치즈",
+    "price": 3000
+  },
+  {
+    "category": "냉장",
+    "name": "호밀빵햄",
+    "price": 2900
+  },
+  {
+    "category": "냉장",
+    "name": "호밀빵치즈",
+    "price": 2800
+  },
+  {
+    "category": "냉동",
+    "name": "갈릭버터",
+    "price": 3900
+  },
+  {
+    "category": "냉동",
+    "name": "트리플치즈",
+    "price": 3900
+  },
+  {
+    "category": "냉동",
+    "name": "초코크림아이슈",
+    "price": 3200
+  },
+  {
+    "category": "냉동",
+    "name": "우유크림아이슈",
+    "price": 3200
+  },
+  {
+    "category": "스낵",
+    "name": "오리지널에그롤",
+    "price": 6500
+  },
+  {
+    "category": "스낵",
+    "name": "리얼펑리수",
+    "price": 12000
+  },
+  {
+    "category": "스낵",
+    "name": "수제아몬드쿠키(플레인)",
+    "price": 1800
+  },
+  {
+    "category": "스낵",
+    "name": "수제아몬드쿠키(초코)",
+    "price": 1800
+  },
+  {
+    "category": "음료",
+    "name": "상하목장유기농딸기",
+    "price": 1300
+  },
+  {
+    "category": "음료",
+    "name": "상하목장유기농바나나",
+    "price": 1300
+  },
+  {
+    "category": "음료",
+    "name": "상하목장유기농코코아",
+    "price": 1300
+  },
+  {
+    "category": "음료",
+    "name": "상하목장유기농우유",
+    "price": 1300
+  },
+  {
+    "category": "음료",
+    "name": "상하목장유기농_200ml",
+    "price": 1700
+  },
+  {
+    "category": "음료",
+    "name": "귀리우유",
+    "price": 1200
+  },
+  {
+    "category": "음료",
+    "name": "흑임자우유",
+    "price": 1200
+  },
+  {
+    "category": "음료",
+    "name": "몽베스트생수",
+    "price": 700
+  },
+  {
+    "category": "음료",
+    "name": "덴마크얼라이브스위티자몽",
+    "price": 1500
+  },
+  {
+    "category": "음료",
+    "name": "덴마크얼라이브블러드오렌지",
+    "price": 1500
+  },
+  {
+    "category": "음료",
+    "name": "덴마크얼라이브망고",
+    "price": 1500
+  },
+  {
+    "category": "음료",
+    "name": "덴마크얼라이브",
+    "price": 1500
+  },
+  {
+    "category": "음료",
+    "name": "델몬트 드링크",
+    "price": 800
+  },
+  {
+    "category": "음료",
+    "name": "동과루",
+    "price": 1800
+  },
+  {
+    "category": "음료",
+    "name": "레몬홍차",
+    "price": 1800
+  },
+  {
+    "category": "음료",
+    "name": "애플사이다",
+    "price": 1800
+  },
+  {
+    "category": "음료",
+    "name": "모구모구복숭아",
+    "price": 1700
+  },
+  {
+    "category": "음료",
+    "name": "모구모구요거트",
+    "price": 1700
+  },
+  {
+    "category": "음료",
+    "name": "뽀로로밀크",
+    "price": 1700
+  },
+  {
+    "category": "음료",
+    "name": "뽀로로딸기",
+    "price": 1700
+  },
+  {
+    "category": "음료",
+    "name": "뽀로로사과",
+    "price": 1700
+  },
+  {
+    "category": "음료",
+    "name": "씨엔씨 포도 스파클링",
+    "price": 1800
+  },
+  {
+    "category": "음료",
+    "name": "씨엔씨 사과 스파클링",
+    "price": 1800
+  },
+  {
+    "category": "음료",
+    "name": "룩스오렌지",
+    "price": 1600
+  },
+  {
+    "category": "음료",
+    "name": "룩스레몬",
+    "price": 1600
+  },
+  {
+    "category": "음료",
+    "name": "칸타타블랙",
+    "price": 2500
+  },
+  {
+    "category": "음료",
+    "name": "칸타타스위트아메리카노",
+    "price": 2500
+  },
+  {
+    "category": "음료",
+    "name": "칸타타프리미엄라떼",
+    "price": 2500
+  }
+]

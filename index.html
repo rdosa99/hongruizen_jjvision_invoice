@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>홍루이젠 전주비전대점 거래명세서</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#8b1a1a" />
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <h1>홍루이젠 전주비전대점 거래명세서</h1>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="prices" role="tab">품목별 가격표</button>
+  <button class="tab-btn" data-tab="trade" role="tab">거래 정보</button>
+  <button class="tab-btn" data-tab="preview" role="tab">미리보기</button>
+</nav>
+
+<main>
+  <!-- 품목별 가격표 -->
+  <section id="tab-prices" class="tab-panel active">
+    <p class="hint">품목을 눌러 구분/상품명/판매가를 수정할 수 있습니다.</p>
+    <div class="toolbar">
+      <button id="btn-price-add" class="btn">+ 품목 추가</button>
+      <button id="btn-price-save" class="btn primary">가격표 저장</button>
+    </div>
+    <ul id="price-list" class="price-list"></ul>
+  </section>
+
+  <!-- 거래 정보 -->
+  <section id="tab-trade" class="tab-panel">
+    <div class="card">
+      <label>거래업체명
+        <input type="text" id="customer" placeholder="예: OO상회" />
+      </label>
+      <label>거래일
+        <input type="date" id="trade-date" />
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="delivery-enabled" />
+        배달료 포함
+      </label>
+      <label id="delivery-fee-row" class="delivery-fee-row hidden">배달료 금액
+        <input type="number" id="delivery-fee" inputmode="numeric" placeholder="원" />
+      </label>
+      <label>도장 이미지
+        <input type="file" id="stamp-input" accept="image/png,image/jpeg" />
+      </label>
+      <p class="stamp-status" id="stamp-status">기본 도장 사용</p>
+    </div>
+
+    <p class="hint">품목은 가격표에 등록된 상품만 선택됩니다.</p>
+    <div id="trade-rows" class="trade-rows"></div>
+    <button id="btn-row-add" class="btn">+ 행 추가</button>
+
+    <div class="total-bar">
+      <span>합계</span>
+      <strong id="total-amount">0 원</strong>
+    </div>
+    <button id="btn-go-preview" class="btn primary block">미리보기 보기</button>
+  </section>
+
+  <!-- 미리보기 -->
+  <section id="tab-preview" class="tab-panel">
+    <div class="toolbar">
+      <button id="btn-refresh-preview" class="btn">새로고침</button>
+      <button id="btn-export-pdf" class="btn primary">PDF 내보내기 / 공유</button>
+    </div>
+    <div id="preview-error" class="preview-error hidden"></div>
+    <div class="pdf-frame-wrap">
+      <iframe id="pdf-frame" title="거래명세서 미리보기"></iframe>
+    </div>
+  </section>
+</main>
+
+<div id="row-template" class="hidden">
+  <div class="trade-row">
+    <span class="row-no"></span>
+    <select class="row-item"></select>
+    <input type="number" class="row-qty" inputmode="numeric" placeholder="수량" />
+    <span class="row-unit">-</span>
+    <span class="row-amount">-</span>
+    <button class="row-del" type="button">삭제</button>
+  </div>
+</div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
