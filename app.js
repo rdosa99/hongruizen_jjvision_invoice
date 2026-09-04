@@ -535,27 +535,204 @@ function buildPdfDoc(customer, dt, lines) {
   return doc;
 }
 
+
+function buildPreviewSvg(customer, dt, lines) {
+  // 모바일 브라우저는 blob PDF를 iframe 안에 표시하지 못하는 경우가 많습니다.
+  // 화면 미리보기는 브라우저가 기본 지원하는 SVG로 그려 iPhone/Android 모두 표시되게 합니다.
+  const L = 16, R = 210 - 16;
+  const T = 297 - 22, B = 24;
+  const fullW = R - L;
+  const sy = (y) => PAGE_H - y;
+  const ptToSvg = (pt) => pt * 0.352778;
+  const esc = (s) => escapeHtml(String(s));
+
+  const parts = [
+    '<svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="거래명세서 미리보기">',
+    '<rect x="0" y="0" width="210" height="297" fill="#fff"/>'
+  ];
+
+  function ln(x1, y1, x2, y2, w = 0.55) {
+    parts.push(
+      `<line x1="${x1}" y1="${sy(y1)}" x2="${x2}" y2="${sy(y2)}" ` +
+      `stroke="#111" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`
+    );
+  }
+
+  function rect(x, yBottom, width, height, w = 1.05) {
+    parts.push(
+      `<rect x="${x}" y="${sy(yBottom + height)}" width="${width}" height="${height}" ` +
+      `fill="none" stroke="#111" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`
+    );
+  }
+
+  function tx(x, y, s, sz = 8.5, align = "left") {
+    const anchor = align === "center" ? "middle" : (align === "right" ? "end" : "start");
+    parts.push(
+      `<text x="${x}" y="${sy(y)}" text-anchor="${anchor}" ` +
+      `font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" ` +
+      `font-size="${ptToSvg(sz)}" fill="#111">${esc(s)}</text>`
+    );
+  }
+
+  rect(L, B, fullW, T - B, 1.05);
+
+  const titleBottom = T - 21;
+  ln(L, titleBottom, R, titleBottom, 0.8);
+  tx(L + 6, T - 8.5, "NO.", 8);
+  ln(L + 5, T - 13, L + 49, T - 13, 0.45);
+  tx((L + R) / 2, T - 9.5, "거 래 명 세 서", 17, "center");
+
+  const infoTop = titleBottom;
+  const infoBottom = infoTop - 43;
+  const leftInfoRight = L + 78;
+  ln(L, infoBottom, R, infoBottom, 0.8);
+  ln(leftInfoRight, infoTop, leftInfoRight, infoBottom, 0.8);
+
+  const dtText = `${dt.year}   년   ${dt.month}   월   ${dt.day}   일`;
+  tx(L + 7, infoTop - 10, dtText, 8.5);
+  tx(L + 39, infoTop - 26, customer, 9.5, "center");
+  ln(L + 6, infoTop - 29, L + 63, infoTop - 29, 0.45);
+  tx(L + 66, infoTop - 27, "귀하", 8);
+  tx(L + 5, infoBottom + 4, "아래와 같이 계산합니다.", 8.5);
+
+  const sx = leftInfoRight;
+  const label1 = sx + 30;
+  const row1 = infoTop - 10;
+  const row2 = infoTop - 21;
+  const row3 = infoTop - 31;
+  const supplyCol = sx + 9;
+
+  ln(supplyCol, infoTop, supplyCol, infoBottom, 0.5);
+  ln(label1, infoTop, label1, infoBottom, 0.5);
+
+  // '공급자' 칸 내부에는 가로선을 긋지 않고, 오른쪽 정보 영역에만 가로선을 긋습니다.
+  [row1, row2, row3].forEach((yy) => ln(supplyCol, yy, R, yy, 0.5));
+
+  const supplierCenterY = (infoTop + infoBottom) / 2;
+  const charGap = 8.3;
+  ["공", "급", "자"].forEach((ch, idx) => {
+    const y = supplierCenterY + (1 - idx) * charGap;
+    tx(sx + 4.5, y - 2.5, ch, 8.2, "center");
+  });
+
+  const labx = supplyCol, valx = label1;
+  tx((labx + valx) / 2, infoTop - 6.6, "등록번호", 7.5, "center");
+  tx(valx + (R - valx) / 2, infoTop - 6.6, SUPPLIER.reg_no, 8.5, "center");
+
+  tx((labx + valx) / 2, row1 - 7.2, "상호(법인명)", 7.5, "center");
+  const companyRight = valx + 34;
+  const ownerLabelRight = companyRight + 11;
+  ln(companyRight, row1, companyRight, row2, 0.5);
+  ln(ownerLabelRight, row1, ownerLabelRight, row2, 0.5);
+  tx(valx + 17, row1 - 4.5, SUPPLIER.company1, 8, "center");
+  tx(valx + 17, row1 - 8.8, SUPPLIER.company2, 8, "center");
+  tx((companyRight + ownerLabelRight) / 2, row1 - 7.1, "성명", 7.5, "center");
+
+  const ownerY = row1 - 7.1;
+  tx(ownerLabelRight + 12.5, ownerY, SUPPLIER.owner, 8.5, "center");
+  const sealCenterX = R - 8.0;
+  tx(sealCenterX, ownerY, "(인)", 8.0, "center");
+
+  if (state.stampDataUrl) {
+    const sw = 15.0, sh = 15.0;
+    const sealCenterY = ownerY + 2.4;
+    const yBottom = sealCenterY - sh / 2;
+    const topY = sy(yBottom + sh);
+    parts.push(
+      `<image href="${state.stampDataUrl}" x="${sealCenterX - sw / 2}" y="${topY}" ` +
+      `width="${sw}" height="${sh}" preserveAspectRatio="xMidYMid meet"/>`
+    );
+  }
+
+  tx((labx + valx) / 2, row2 - 7.0, "사업장주소", 7.5, "center");
+  tx(valx + 2, row2 - 7.0, SUPPLIER.address, 7.1);
+  tx((labx + valx) / 2, row3 - 7.0, "업 태", 7.5, "center");
+
+  const typeRight = valx + 35;
+  const itemLabelRight = typeRight + 10;
+  ln(typeRight, row3, typeRight, infoBottom, 0.5);
+  ln(itemLabelRight, row3, itemLabelRight, infoBottom, 0.5);
+  tx(valx + 17.5, row3 - 7.0, SUPPLIER.business_type, 7.5, "center");
+  tx((typeRight + itemLabelRight) / 2, row3 - 7.0, "종목", 7.5, "center");
+  tx(itemLabelRight + (R - itemLabelRight) / 2, row3 - 4.5, SUPPLIER.business_item1, 6.8, "center");
+  tx(itemLabelRight + (R - itemLabelRight) / 2, row3 - 8.6, SUPPLIER.business_item2, 6.8, "center");
+
+  const totalTop = infoBottom;
+  const totalBottom = totalTop - 13;
+  ln(L, totalBottom, R, totalBottom, 0.9);
+  const total = lines.reduce((s, r) => s + r.amount, 0);
+  tx(L + 5, totalTop - 8, "(공급가액+세액)", 8);
+  tx(L + 43, totalTop - 8, "금", 8.5);
+  tx(R - 66, totalTop - 8, money(total), 9.5, "right");
+  tx(R - 60, totalTop - 8, "원   ( ₩", 8);
+  tx(R - 6, totalTop - 8, money(total) + "   )", 9, "right");
+
+  const tableTop = totalBottom;
+  const headerH = 10;
+  const cols = [L, L + 46, L + 64, L + 78, L + 106, L + 145, R];
+  cols.forEach((x) => ln(x, tableTop, x, B, 0.5));
+  ln(L, tableTop - headerH, R, tableTop - headerH, 0.8);
+
+  const headers = ["품  목  명", "규 격", "수 량", "단 가", "금 액", "비 고"];
+  headers.forEach((h, i) => tx((cols[i] + cols[i + 1]) / 2, tableTop - 6.8, h, 8, "center"));
+
+  const bodyTop = tableTop - headerH;
+  const bodyBottom = B + 8;
+  const available = bodyTop - bodyBottom;
+  const targetRowH = 7;
+  const fitRows = Math.max(1, Math.round(available / targetRowH));
+  const displayRows = Math.max(10, lines.length, fitRows);
+  const rowH = available / displayRows;
+
+  for (let i = 0; i < displayRows; i++) {
+    let y2 = bodyTop - (i + 1) * rowH;
+    if (i === displayRows - 1) y2 = bodyBottom;
+    ln(L, y2, R, y2, 0.38);
+
+    if (i < lines.length) {
+      const r = lines[i];
+      const fs = r.name.length < 18 ? 7.5 : 6.4;
+      const textY = y2 + rowH * 0.32;
+      tx((cols[0] + cols[1]) / 2, textY, r.name, fs, "center");
+      tx((cols[2] + cols[3]) / 2, textY, r.qty, 8, "center");
+      tx(cols[4] - 3, textY, money(r.price), 8, "right");
+      tx(cols[5] - 3, textY, money(r.amount), 8, "right");
+      if (r.note) tx((cols[5] + cols[6]) / 2, textY, r.note, 7.3, "center");
+    }
+  }
+
+  ln(L, bodyBottom, R, bodyBottom, 0.85);
+  tx((cols[0] + cols[1]) / 2, B + 2.6, "계", 8, "center");
+  tx(cols[5] - 3, B + 2.6, money(total), 8.5, "right");
+
+  parts.push("</svg>");
+  return parts.join("");
+}
+
+
 // ---------------- 미리보기 / 내보내기 ----------------
 let lastPdfBlob = null;
 let lastPdfUrl = null;
 
 async function refreshPreview() {
   const errBox = document.getElementById("preview-error");
-  const frame = document.getElementById("pdf-frame");
+  const preview = document.getElementById("invoice-preview");
   errBox.classList.add("hidden");
   errBox.textContent = "";
+
   try {
     const { customer, dt, lines } = collectTradeData();
-    const doc = buildPdfDoc(customer, dt, lines);
-    const blob = doc.output("blob");
-    if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
-    lastPdfBlob = blob;
-    lastPdfUrl = URL.createObjectURL(blob);
-    frame.src = lastPdfUrl;
-    frame.classList.remove("hidden");
+
+    // PDF 자체를 iframe에 넣지 않고 같은 좌표의 SVG를 그립니다.
+    // 이 방식은 Galaxy/Android Chrome과 iPhone/Safari 모두에서 안정적으로 표시됩니다.
+    preview.innerHTML = buildPreviewSvg(customer, dt, lines);
+    preview.classList.remove("hidden");
   } catch (e) {
-    frame.classList.add("hidden");
-    errBox.textContent = "거래 정보를 입력하면 여기에 미리보기가 표시됩니다.\n\n" + e.message;
+    preview.innerHTML = "";
+    preview.classList.add("hidden");
+    errBox.textContent =
+      "거래 정보를 입력하면 여기에 미리보기가 표시됩니다.\n\n" +
+      (e && e.message ? e.message : String(e));
     errBox.classList.remove("hidden");
   }
 }
@@ -629,7 +806,7 @@ async function init() {
   }
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    navigator.serviceWorker.register("service-worker.js?v=2").catch(() => {});
   }
 }
 

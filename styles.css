@@ -239,14 +239,23 @@ main {
 .pdf-frame-wrap {
   border: 1px solid var(--border);
   border-radius: 8px;
-  overflow: hidden;
+  overflow: auto;
   background: #ddd;
-  height: 75vh;
+  padding: 8px;
+  -webkit-overflow-scrolling: touch;
 }
-#pdf-frame {
+.invoice-preview {
   width: 100%;
-  height: 100%;
-  border: none;
+  max-width: 595px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.16);
+}
+.invoice-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 297;
   background: #fff;
 }
 
