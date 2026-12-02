@@ -2,57 +2,57 @@
   {
     "category": "상온/냉장",
     "name": "햄치즈/햄치즈리프",
-    "price": 2800
+    "price": 3000
   },
   {
     "category": "상온/냉장",
     "name": "오리지널햄/오리지널햄리프",
-    "price": 2700
+    "price": 2900
   },
   {
     "category": "상온/냉장",
     "name": "치즈/치즈리프",
-    "price": 2600
+    "price": 2800
   },
   {
     "category": "상온/냉장",
     "name": "초코퐁당/초코퐁당리프",
-    "price": 2800
+    "price": 3000
   },
   {
     "category": "상온/냉장",
     "name": "딸기퐁당/딸기퐁당리프",
-    "price": 2700
-  },
-  {
-    "category": "냉장",
-    "name": "초당옥수수",
     "price": 2900
   },
   {
     "category": "냉장",
+    "name": "초당옥수수",
+    "price": 3100
+  },
+  {
+    "category": "냉장",
     "name": "요거베리",
-    "price": 2800
+    "price": 3000
   },
   {
     "category": "냉장",
     "name": "프레시파베이컨크림치즈",
-    "price": 3400
+    "price": 3700
   },
   {
     "category": "냉장",
     "name": "에그참치마요",
-    "price": 3500
+    "price": 3800
   },
   {
     "category": "냉장",
     "name": "에그포테이토",
-    "price": 3300
+    "price": 3600
   },
   {
     "category": "냉장",
     "name": "에그듬뿍",
-    "price": 3300
+    "price": 3600
   },
   {
     "category": "냉장",
@@ -62,27 +62,27 @@
   {
     "category": "냉장",
     "name": "호밀빵햄치즈",
-    "price": 3000
+    "price": 3200
   },
   {
     "category": "냉장",
     "name": "호밀빵햄",
-    "price": 2900
+    "price": 3100
   },
   {
     "category": "냉장",
     "name": "호밀빵치즈",
-    "price": 2800
+    "price": 3000
   },
   {
     "category": "냉동",
     "name": "갈릭버터",
-    "price": 3900
+    "price": 4200
   },
   {
     "category": "냉동",
     "name": "트리플치즈",
-    "price": 3900
+    "price": 4200
   },
   {
     "category": "냉동",

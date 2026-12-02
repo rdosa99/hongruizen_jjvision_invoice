@@ -56,14 +56,30 @@ function blobToDataURL(blob) {
 }
 
 // ---------------- Storage ----------------
+// 기본 가격표(prices.default.json)를 바꿀 때마다 이 값을 올립니다.
+// 값이 오르면 기기에 저장된 가격표의 같은 상품명 가격을 새 기본값으로 바꿉니다.
+// 기기에서 직접 추가한 품목은 그대로 둡니다.
+const PRICES_VERSION = "2026-12-02";
+const LS_PRICES_VERSION = "hrz_prices_version";
+
 async function loadItems() {
   const raw = localStorage.getItem(LS_PRICES);
+  let stored = null;
   if (raw) {
-    try { return JSON.parse(raw); } catch (e) { /* fallthrough */ }
+    try { stored = JSON.parse(raw); } catch (e) { stored = null; }
   }
-  const res = await fetch("assets/prices.default.json");
-  const items = await res.json();
+  if (stored && localStorage.getItem(LS_PRICES_VERSION) === PRICES_VERSION) {
+    return stored;
+  }
+  const res = await fetch("assets/prices.default.json", { cache: "no-store" });
+  const defaults = await res.json();
+  let items = defaults;
+  if (stored) {
+    const newPrice = new Map(defaults.map((d) => [d.name, d.price]));
+    items = stored.map((it) => (newPrice.has(it.name) ? { ...it, price: newPrice.get(it.name) } : it));
+  }
   localStorage.setItem(LS_PRICES, JSON.stringify(items));
+  localStorage.setItem(LS_PRICES_VERSION, PRICES_VERSION);
   return items;
 }
 

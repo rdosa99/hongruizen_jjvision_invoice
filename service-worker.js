@@ -1,9 +1,9 @@
-const CACHE_NAME = "hrz-invoice-pwa-v2";
+const CACHE_NAME = "hrz-invoice-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css?v=2",
-  "./app.js?v=2",
+  "./app.js?v=3",
   "./manifest.webmanifest",
   "./vendor/jspdf.umd.min.js",
   "./assets/fonts/NanumGothic-Regular.ttf",
