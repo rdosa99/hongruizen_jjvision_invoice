@@ -56,11 +56,6 @@
   },
   {
     "category": "냉장",
-    "name": "에그맛살",
-    "price": 3400
-  },
-  {
-    "category": "냉장",
     "name": "호밀빵햄치즈",
     "price": 3200
   },
@@ -86,33 +81,8 @@
   },
   {
     "category": "냉동",
-    "name": "초코크림아이슈",
-    "price": 3200
-  },
-  {
-    "category": "냉동",
     "name": "우유크림아이슈",
     "price": 3200
-  },
-  {
-    "category": "스낵",
-    "name": "오리지널에그롤",
-    "price": 6500
-  },
-  {
-    "category": "스낵",
-    "name": "리얼펑리수",
-    "price": 12000
-  },
-  {
-    "category": "스낵",
-    "name": "수제아몬드쿠키(플레인)",
-    "price": 1800
-  },
-  {
-    "category": "스낵",
-    "name": "수제아몬드쿠키(초코)",
-    "price": 1800
   },
   {
     "category": "음료",

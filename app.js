@@ -61,6 +61,8 @@ function blobToDataURL(blob) {
 // 기기에서 직접 추가한 품목은 그대로 둡니다.
 const PRICES_VERSION = "2026-12-02";
 const LS_PRICES_VERSION = "hrz_prices_version";
+// 판매를 중단해 기기에 저장된 가격표에서도 지울 품목입니다.
+const REMOVED_ITEMS = new Set(["에그맛살", "초코크림아이슈", "오리지널에그롤", "리얼펑리수", "수제아몬드쿠키(플레인)", "수제아몬드쿠키(초코)"]);
 
 async function loadItems() {
   const raw = localStorage.getItem(LS_PRICES);
@@ -76,7 +78,7 @@ async function loadItems() {
   let items = defaults;
   if (stored) {
     const newPrice = new Map(defaults.map((d) => [d.name, d.price]));
-    items = stored.map((it) => (newPrice.has(it.name) ? { ...it, price: newPrice.get(it.name) } : it));
+    items = stored.filter((it) => !REMOVED_ITEMS.has(it.name)).map((it) => (newPrice.has(it.name) ? { ...it, price: newPrice.get(it.name) } : it));
   }
   localStorage.setItem(LS_PRICES, JSON.stringify(items));
   localStorage.setItem(LS_PRICES_VERSION, PRICES_VERSION);
